@@ -2,6 +2,7 @@
 
 <div align="center">
 
+[![CI](https://github.com/musadivarci/PlexV1/actions/workflows/ci.yml/badge.svg)](https://github.com/musadivarci/PlexV1/actions/workflows/ci.yml)
 ![.NET 10](https://img.shields.io/badge/.NET-10.0%20LTS-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
 ![C# 14](https://img.shields.io/badge/C%23-14.0-239120?style=for-the-badge&logo=csharp&logoColor=white)
 ![SignalR](https://img.shields.io/badge/SignalR-Realtime%20Streams-blue?style=for-the-badge&logo=dotnet&logoColor=white)
