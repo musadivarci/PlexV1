@@ -1,6 +1,7 @@
 using Plex.Api.Contracts;
 using Plex.Api.Hubs;
 using Plex.Application.Operations;
+using Plex.Domain.Operations;
 using Plex.Infrastructure.Operations;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -28,10 +29,16 @@ app.MapHub<OperationsHub>("/hubs/operations");
 // Operational REST API
 var operations = app.MapGroup("/api/operations");
 
-operations.MapGet("/", async (OperationService service, int? limit, CancellationToken ct) =>
+operations.MapGet("/", async (OperationService service, OperationStatus? status, int? limit, CancellationToken ct) =>
 {
-    var list = await service.ListAsync(limit ?? 50, ct);
+    var list = await service.ListAsync(status, limit ?? 50, ct);
     return Results.Ok(list.Select(op => op.ToDetailDto()));
+});
+
+operations.MapGet("/stats", async (OperationService service, CancellationToken ct) =>
+{
+    var stats = await service.GetStatsAsync(ct);
+    return Results.Ok(stats.ToDto());
 });
 
 operations.MapPost("/", async (CreateOperationRequest request, OperationService service, CancellationToken ct) =>
@@ -103,4 +110,3 @@ operations.MapPost("/{id:guid}/fail", async (Guid id, FailOperationRequest reque
 });
 
 app.Run();
-

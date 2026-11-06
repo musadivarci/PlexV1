@@ -149,6 +149,12 @@ Content-Type: application/json
 
 # 5. Fetch full state with immutable audit trail
 GET /api/operations/{id}
+
+# 6. List operations with optional status filtering & pagination
+GET /api/operations?status=Running&limit=25
+
+# 7. Query aggregated operational metrics & health KPIs
+GET /api/operations/stats
 ```
 
 ---

@@ -6,8 +6,9 @@ public interface IOperationStore
 {
     Task AddAsync(Operation operation, CancellationToken cancellationToken = default);
     Task<Operation?> GetAsync(Guid id, CancellationToken cancellationToken = default);
-    Task<IReadOnlyList<Operation>> ListAsync(int take = 50, CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<Operation>> ListAsync(OperationStatus? status = null, int take = 50, CancellationToken cancellationToken = default);
     Task SaveAsync(Operation operation, CancellationToken cancellationToken = default);
+    Task<OperationStats> GetStatsAsync(CancellationToken cancellationToken = default);
 }
 
 public sealed class OperationService(
@@ -55,8 +56,14 @@ public sealed class OperationService(
     public Task<Operation?> GetAsync(Guid id, CancellationToken cancellationToken = default) =>
         store.GetAsync(id, cancellationToken);
 
-    public Task<IReadOnlyList<Operation>> ListAsync(int take = 50, CancellationToken cancellationToken = default) =>
-        store.ListAsync(take, cancellationToken);
+    public Task<IReadOnlyList<Operation>> ListAsync(
+        OperationStatus? status = null,
+        int take = 50,
+        CancellationToken cancellationToken = default) =>
+        store.ListAsync(status, take, cancellationToken);
+
+    public Task<OperationStats> GetStatsAsync(CancellationToken cancellationToken = default) =>
+        store.GetStatsAsync(cancellationToken);
 
     private async Task DispatchEventsAsync(Operation operation, CancellationToken cancellationToken)
     {

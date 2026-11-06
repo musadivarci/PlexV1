@@ -14,5 +14,7 @@
 
   <ItemGroup>
     <ProjectReference Include="../../src/Plex.Domain/Plex.Domain.csproj" />
+    <ProjectReference Include="../../src/Plex.Application/Plex.Application.csproj" />
+    <ProjectReference Include="../../src/Plex.Infrastructure/Plex.Infrastructure.csproj" />
   </ItemGroup>
 </Project>

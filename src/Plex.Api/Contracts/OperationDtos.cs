@@ -1,4 +1,5 @@
-﻿using Plex.Domain.Operations;
+using Plex.Application.Operations;
+using Plex.Domain.Operations;
 
 namespace Plex.Api.Contracts;
 
@@ -21,6 +22,14 @@ public sealed record OperationAuditDto(
     string Message,
     DateTimeOffset OccurredAt);
 
+public sealed record OperationStatsDto(
+    int TotalCount,
+    int QueuedCount,
+    int RunningCount,
+    int SucceededCount,
+    int FailedCount,
+    double SuccessRatePercentage);
+
 public sealed record CreateOperationRequest(string Name);
 public sealed record FailOperationRequest(string Reason);
 
@@ -40,4 +49,13 @@ public static class OperationMappingExtensions
             operation.Name,
             operation.Status.ToString(),
             operation.CreatedAt);
+
+    public static OperationStatsDto ToDto(this OperationStats stats) =>
+        new(
+            stats.TotalCount,
+            stats.QueuedCount,
+            stats.RunningCount,
+            stats.SucceededCount,
+            stats.FailedCount,
+            stats.SuccessRatePercentage);
 }
