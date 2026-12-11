@@ -7,18 +7,22 @@ on:
     branches: [main]
 
 jobs:
-  build:
+  build-and-test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
-      - name: Restore API
-        run: dotnet restore src/Plex.Api/Plex.Api.csproj
-      - name: Build API
-        run: dotnet build src/Plex.Api/Plex.Api.csproj -c Release --no-restore
-      - name: Restore Worker
-        run: dotnet restore src/Plex.Worker/Plex.Worker.csproj
-      - name: Build Worker
-        run: dotnet build src/Plex.Worker/Plex.Worker.csproj -c Release --no-restore
+
+      - name: Restore solution
+        run: dotnet restore Plex.slnx
+
+      - name: Build solution
+        run: dotnet build Plex.slnx -c Release --no-restore
+
+      - name: Run test suites
+        run: dotnet test Plex.slnx -c Release --no-build --no-restore --logger "trx;LogFileName=test-results.trx"
